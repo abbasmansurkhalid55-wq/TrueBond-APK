@@ -1,0 +1,674 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public social profile for a TrueBond member (no PII stored).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown on posts, comments, and profile."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Short @handle identifier."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short personal bio."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Profile avatar URL."
+        },
+        "discoverable": {
+          "type": "boolean",
+          "description": "Whether other TrueBond members can discover this profile for chat and friend requests."
+        },
+        "postsCount": {
+          "type": "integer",
+          "description": "Total number of posts created by the user."
+        },
+        "friendUids": {
+          "type": "array",
+          "description": "List of confirmed friend UIDs for resolving friend/friend-of-friend post audiences."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "handle",
+        "discoverable",
+        "postsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LikedPostRef": {
+      "title": "LikedPostRef",
+      "description": "User-scoped record tracking a post liked by the user.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "description": "ID of the liked post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when liked (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "postId",
+        "createdAt"
+      ]
+    },
+    "LikedStoryRef": {
+      "title": "LikedStoryRef",
+      "description": "User-scoped record tracking a story liked by the user.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "description": "ID of the liked story."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when liked."
+        }
+      },
+      "required": [
+        "storyId",
+        "createdAt"
+      ]
+    },
+    "LikedShotRef": {
+      "title": "LikedShotRef",
+      "description": "User-scoped record tracking a shot liked by the user.",
+      "type": "object",
+      "properties": {
+        "shotId": {
+          "type": "string",
+          "description": "ID of the liked shot."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when liked."
+        }
+      },
+      "required": [
+        "shotId",
+        "createdAt"
+      ]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour visual or text story shared by a TrueBond member.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "backgroundColorHex": { "type": "string" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "visibility",
+        "likesCount",
+        "createdAt"
+      ]
+    },
+    "Shot": {
+      "title": "Shot",
+      "description": "Short vertical video reel on TrueBond Shots.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailBase64": { "type": "string" },
+        "soundLabel": { "type": "string" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "caption",
+        "videoUrl",
+        "visibility",
+        "likesCount",
+        "commentsCount",
+        "sharesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShotComment": {
+      "title": "ShotComment",
+      "description": "Comment on a TrueBond Shot video.",
+      "type": "object",
+      "properties": {
+        "shotId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shotId",
+        "authorId",
+        "authorName",
+        "text",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social media post shared in the TrueBond Home Feed.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the post author."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the author."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Handle of the author."
+        },
+        "authorPhotoUrl": {
+          "type": "string",
+          "description": "Avatar URL of the author."
+        },
+        "content": {
+          "type": "string",
+          "description": "Post text content."
+        },
+        "tag": {
+          "type": "string",
+          "description": "Optional category or mood tag."
+        },
+        "imageBase64": {
+          "type": "string",
+          "description": "Optional compressed JPEG base64 image payload."
+        },
+        "sharedFromPostId": {
+          "type": "string",
+          "description": "Original post ID if this post is a reshare."
+        },
+        "sharedAuthorName": {
+          "type": "string",
+          "description": "Original author name if this post is a reshare."
+        },
+        "sharedAuthorHandle": {
+          "type": "string",
+          "description": "Original author handle if this post is a reshare."
+        },
+        "sharedContent": {
+          "type": "string",
+          "description": "Quoted content of the original post."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "friends", "friends_of_friends", "private"],
+          "description": "Audience visibility of the post."
+        },
+        "audienceUids": {
+          "type": "array",
+          "description": "Authorized viewer UIDs when visibility is friends or friends_of_friends."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total like count on the post."
+        },
+        "commentsCount": {
+          "type": "integer",
+          "description": "Total comment count on the post."
+        },
+        "sharesCount": {
+          "type": "integer",
+          "description": "Total share count on the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when post was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when post was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "content",
+        "visibility",
+        "likesCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a TrueBond post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "description": "Parent post ID."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the comment author."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the comment author."
+        },
+        "authorPhotoUrl": {
+          "type": "string",
+          "description": "Avatar URL of the comment author."
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment text."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "friends", "friends_of_friends", "private"],
+          "description": "Denormalized post visibility for local list rule evaluation."
+        },
+        "audienceUids": {
+          "type": "array",
+          "description": "Denormalized post audience UIDs for friends or friends_of_friends comment reads."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when comment was created (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "text",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or confirmed friendship between two TrueBond members.",
+      "type": "object",
+      "properties": {
+        "participantUids": {
+          "type": "array",
+          "description": "Sorted list of the 2 participant UIDs."
+        },
+        "requesterId": {
+          "type": "string",
+          "description": "UID of the user who sent the friend request."
+        },
+        "requesterName": {
+          "type": "string",
+          "description": "Display name of the requester."
+        },
+        "requesterHandle": {
+          "type": "string",
+          "description": "Handle of the requester."
+        },
+        "requesterPhotoUrl": {
+          "type": "string",
+          "description": "Avatar URL of the requester."
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "UID of the user who receives and confirms the friend request."
+        },
+        "receiverName": {
+          "type": "string",
+          "description": "Display name of the receiver."
+        },
+        "receiverHandle": {
+          "type": "string",
+          "description": "Handle of the receiver."
+        },
+        "receiverPhotoUrl": {
+          "type": "string",
+          "description": "Avatar URL of the receiver."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted"],
+          "description": "Current status of the friendship."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when friend request was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when friendship was last updated."
+        }
+      },
+      "required": [
+        "participantUids",
+        "requesterId",
+        "requesterName",
+        "requesterHandle",
+        "receiverId",
+        "receiverName",
+        "receiverHandle",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Direct message thread, multi-person group chat, or public community lounge.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Group or community channel title, or fallback label for DM."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional group topic or description."
+        },
+        "chatType": {
+          "type": "string",
+          "enum": ["dm", "group", "community"],
+          "description": "Type of chat room."
+        },
+        "publicChannel": {
+          "type": "boolean",
+          "description": "True if this is an open community lounge."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the member who created the group chat."
+        },
+        "adminUids": {
+          "type": "array",
+          "description": "UIDs of group admins who can rename or manage members."
+        },
+        "memberCount": {
+          "type": "integer",
+          "description": "Cached participant count."
+        },
+        "participantUids": {
+          "type": "array",
+          "description": "Bounded list of participant UIDs (2 for DM, up to 100 for groups)."
+        },
+        "peerUid": {
+          "type": "string",
+          "description": "Secondary participant UID for DM."
+        },
+        "peerName": {
+          "type": "string",
+          "description": "Secondary participant name for DM."
+        },
+        "peerPhotoUrl": {
+          "type": "string",
+          "description": "Secondary participant photo URL."
+        },
+        "initiatorUid": {
+          "type": "string",
+          "description": "Initiator participant UID for DM."
+        },
+        "initiatorName": {
+          "type": "string",
+          "description": "Initiator participant name for DM."
+        },
+        "initiatorPhotoUrl": {
+          "type": "string",
+          "description": "Initiator participant photo URL."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "description": "Preview of the most recent message."
+        },
+        "lastMessageSenderName": {
+          "type": "string",
+          "description": "Display name of the last message sender."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when chat was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest chat activity (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "title",
+        "chatType",
+        "publicChannel",
+        "participantUids",
+        "lastMessageText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual text, voice note, or call event message inside a ChatRoom.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Parent chat room ID."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Firebase Auth UID of message sender."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name of sender."
+        },
+        "senderPhotoUrl": {
+          "type": "string",
+          "description": "Photo URL of sender."
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["text", "voice", "call_log"],
+          "description": "Kind of chat message."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body or voice/call summary label."
+        },
+        "audioBase64": {
+          "type": "string",
+          "description": "Compressed AAC/M4A voice note encoded as Base64."
+        },
+        "audioDurationMs": {
+          "type": "integer",
+          "description": "Voice note duration in milliseconds."
+        },
+        "publicChannel": {
+          "type": "boolean",
+          "description": "Denormalized public channel flag for local evaluation."
+        },
+        "participantUids": {
+          "type": "array",
+          "description": "Denormalized participant UIDs (max 100) for local evaluation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was sent (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "text",
+        "publicChannel",
+        "participantUids",
+        "createdAt"
+      ]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Live voice or video call room for direct messages, group chats, or channels.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "chatTitle": { "type": "string" },
+        "callType": {
+          "type": "string",
+          "enum": ["voice", "video"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "active", "ended"]
+        },
+        "publicChannel": { "type": "boolean" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerPhotoUrl": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "activeParticipantUids": { "type": "array" },
+        "mutedUids": { "type": "array" },
+        "cameraOnUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId",
+        "chatTitle",
+        "callType",
+        "status",
+        "publicChannel",
+        "callerId",
+        "callerName",
+        "participantUids",
+        "activeParticipantUids",
+        "mutedUids",
+        "cameraOnUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public profile for each TrueBond user."
+    },
+    "/users/{userId}/liked_posts/{postId}": {
+      "schema": { "$ref": "#/entities/LikedPostRef" },
+      "description": "Per-user subcollection tracking which posts the user liked."
+    },
+    "/users/{userId}/liked_stories/{storyId}": {
+      "schema": { "$ref": "#/entities/LikedStoryRef" },
+      "description": "Per-user subcollection tracking which stories the user liked."
+    },
+    "/users/{userId}/liked_shots/{shotId}": {
+      "schema": { "$ref": "#/entities/LikedShotRef" },
+      "description": "Per-user subcollection tracking which shots the user liked."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "TrueBond social feed posts and reshares."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments belonging to a TrueBond post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "TrueBond user stories."
+    },
+    "/shots/{shotId}": {
+      "schema": { "$ref": "#/entities/Shot" },
+      "description": "TrueBond short vertical video Shots."
+    },
+    "/shots/{shotId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ShotComment" },
+      "description": "Comments on a TrueBond Shot."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and confirmed friendships between TrueBond users."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Direct message threads, multi-member group chats, and the public TrueBond community lounge."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a chat room."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Live voice and video call sessions."
+    }
+  }
+}

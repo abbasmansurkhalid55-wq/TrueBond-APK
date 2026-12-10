@@ -1,0 +1,8 @@
+{
+  "name": "TrueBond",
+  "description": "TrueBond — Alaka Ta Gaskiya. A modern white and red social media app with live feed, posts, comments, profiles, and real-time chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
